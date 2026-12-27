@@ -78,13 +78,15 @@
 
 | Masalah | Keputusan | Diputuskan oleh |
 |---|---|---|
-| Menu sidebar Admin berbeda antara mockup `Verifikasi Pembayaran` (Pembatalan &amp; Refund terpisah) dan mockup `Pembatalan dan Refund` (digabung) | (perlu diseragamkan sebelum implementasi UI) |  |
+| Menu sidebar Admin berbeda antara mockup `Verifikasi Pembayaran` (Pembatalan &amp; Refund terpisah) dan mockup `Pembatalan dan Refund` (digabung) | Digabung menjadi satu menu **Pembatalan dan Refund** sesuai mockup `Dashboard Admin Pembatalan dan Refund (UC-10, UC-11)@2x.png` | Tim Pengembang |
 | Perubahan tarif lapangan atau kode promo di masa depan dapat mengubah nominal riwayat booking jika dihitung ulang | Wajib menyimpan *snapshot* `total` dan `diskon` di tabel `booking` saat transaksi dibuat | Dokumen Arsitektur |
 | Metode pembayaran tertentu di Payment Gateway mungkin tidak mendukung refund otomatis | Sediakan opsi pencatatan refund manual oleh Admin dengan status `tertunda` / `selesai` | Dokumen Arsitektur |
 | Validasi keamanan webhook pembayaran | Wajib memverifikasi signature, nominal, dan `order_id_gateway` sebelum mengubah status | Dokumen Arsitektur |
 
 ## Jawaban untuk pertanyaan terbuka di intent
 
-1. (diteruskan)
-2. (diteruskan)
-3. (diteruskan)
+1. **Batas waktu pembatalan 24 jam:** Untuk versi tugas akhir ini ditetapkan **tetap 24 jam** sebelum jadwal main. Nilai batas waktu disimpan pada konstanta atau konfigurasi terpusat agar mudah disesuaikan di kemudian hari tanpa harus membuat halaman pengaturan khusus Admin.
+2. **Menu sidebar Admin ("Pembatalan" &amp; "Refund"):** Menu tersebut **digabung menjadi satu halaman/menu "Pembatalan dan Refund"** sesuai mockup `Dashboard Admin Pembatalan dan Refund (UC-10, UC-11)@2x.png` dan pengelompokan modul di Dokumen Arsitektur.
+3. **Tindak lanjut pembayaran "Tidak sesuai" (*Bermasalah*) &amp; refund "Tertunda":**
+   - Untuk pembayaran **Bermasalah**: Admin mengisi `catatan_verifikasi` (misalnya nominal kurang atau tidak cocok), sistem mengirim notifikasi kepada pelanggan, dan Admin menindaklanjuti penyelesaiannya secara langsung.
+   - Untuk refund **Tertunda**: sistem memberi notifikasi kepada Admin. Jika metode pembayaran tidak mendukung refund otomatis melalui Midtrans, Admin memproses transfer manual dan memperbarui status refund menjadi `selesai` beserta catatan melalui tombol **Tindak Lanjuti**.
